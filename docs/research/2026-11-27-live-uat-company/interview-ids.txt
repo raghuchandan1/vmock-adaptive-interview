@@ -10,3 +10,19 @@ c-edge B 339 Generate noJD Financial Analyst Finance company=injection 10min 18:
 c-gen B 341 Zentrix Quantaloop (made up) 10min 18:39
 c-edge 342 accidental (Generate remembered role/function, company blank; abandoned in lobby) 18:49
 c-edge C 344 Generate noJD Financial Analyst company='Tata Consultancy Services (TCS)' lobby/greeting only 18:48
+rtC 346 Generate noJD HR Generalist/Human Resources 10min Rohan APM 19:21
+rtC 346 BLOCKED: uat-cvdd browser died while waiting in lobby ~19:23; reopened persistent profile -> /login (not logged in again). Lobby only.
+rtB (uat-mock) 19:25: no new interviews; read 331 feedback only; window closed externally, reopened -> /login, stopped
+rtA (Group A retest) 19:20-19:25: no interview started; nonsense JD submitted 19:21 (no id); uat-gen browser closed itself ~19:23, reopened profile -> /login; stopped
+rtC 348 Generate noJD HR Generalist/Human Resources 10min Rohan APM 19:31
+rtA2 350 Generate JD=Product Analyst Lumen Pay (resume? tbd) 19:37
+rtA2 350 abandoned in lobby (browser Back test, INT-4065) 19:36
+rtA2 351 Generate JD=Product Analyst Lumen Pay + Rohan APM resume 19:37
+rtA2 351 ended 19:45 at timer 07:28 (4 answers + warmup/bg)
+rtA2 352 Resume Deep Dive whole resume, Product Management, 10 min 19:46
+rtC 355 Generate noJD Area Sales Manager/Sales & Marketing 10min Rohan APM 19:48 (also restored CareerBuddy format after 19:42 question-set choice)
+rtB 357 Generate noJD Product Analyst / Product Management 10min Rohan APM 19:49 (uat-mock; account differs from other windows - 331/338/341 feedback 'We could not open this feedback')
+rtA2 358 Mock Interview card APM via CareerBuddy, 12 min, lobby only (INT-4057) 19:53
+rtA2 Group A retest done 19:58; nonsense JD failed cleanly ~19:34 (no id); bookmark added on Mock 'Associate Product Manager' card (INT-4057 test)
+rtC PRIVACY: 348 (19:31-19:38) and 355 (19:48-19:56) ran with grantPermissions = REAL camera+mic (348 lobby preview showed a person; 348 warm-up got real room speech as an answer at 19:32). Brand Manager calibration ~19:44 and Elevator Pitch calibration ~19:47 also had live camera (nothing recorded). Permissions cleared + fake mic injected 19:57. Lobby screenshot deleted.
+rtB 359 Generate noJD Product Analyst (setup remembered) 10min, abuse x2 test, fake mic 20:14

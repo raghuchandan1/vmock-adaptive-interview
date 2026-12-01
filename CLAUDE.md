@@ -38,6 +38,8 @@ Other pieces:
 
 Company input and lookup (2026-11-19, `docs/superpowers/specs/2026-11-19-company-details-design.md`), to port to the deployed copies (not yet confirmed there): new `prompts/company.md`, the `company_profile` call and its engine gate; planner `company` and `company_profile` inputs (the company everywhere, nothing beyond the JD and the profile, motivation "when the company is known", in `<security>`); turn `company_profile` input and the candidate-question bullet on what the company does; feedback `company`/`company_profile` inputs and the motivation rule; grounding treats the name and profile as supported.
 
+Live UAT issue status (Jira tickets, what is fixed, still open or untested, and which prototype fixes still need porting) is kept in `docs/research/live-uat-status.md`: read it before testing or filing live-UAT bugs, and update it whenever a ticket changes.
+
 Live UAT fixes (2026-11-16, `docs/research/2026-11-16-live-uat/`), to port to the deployed copies:
 - Turn prompt:
   - "What are you assessing?", the criteria and the score get a one-line decline that never says what is looked at.
