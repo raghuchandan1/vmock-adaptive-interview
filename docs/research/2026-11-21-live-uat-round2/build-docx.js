@@ -16,6 +16,28 @@ const table = (head, rows) => new Table({
   rows: [new TableRow({ tableHeader: true, children: head.map((h) => cell(h, true)) }), ...rows.map((r) => new TableRow({ children: r.map((c) => cell(c)) }))],
 });
 
+// The 1 Dec Jira re-test (update-dec1.json), shown before the round 2 findings.
+function updateSection() {
+  const u = JSON.parse(fs.readFileSync(path.join(__dirname, 'update-dec1.json'), 'utf8'));
+  return [
+    h1(`Latest: Jira re-test (${u.date})`),
+    p(u.summary),
+    p(u.counts.map(([l, n]) => `${n} ${l.toLowerCase()}`).join(' · ')),
+    h2('Still there'),
+    table(['Ticket', 'Status', "What's still wrong"], u.stillOpen),
+    p(''),
+    h2('Fixed and verified (44)'),
+    ...u.fixedHighlights.map(bullet),
+    labelled('All 44', u.fixed),
+    h2('New tickets (10)'),
+    table(['Ticket', 'Priority', 'Issue', 'Interview'], u.newTickets),
+    p(''),
+    labelled('Company feature', u.company),
+    labelled("Couldn't test (10)", u.cantTest),
+    labelled('Note', u.privacy),
+  ];
+}
+
 const order = { Major: 0, Minor: 1, Decision: 2 };
 const issues = [...d.issues].sort((a, b) => order[a.sev] - order[b.sev]);
 const count = (s) => d.issues.filter((i) => i.status === s).length;
@@ -25,6 +47,7 @@ const body = [
   h1('What I tested'),
   p(`${d.date}. ${d.intro} Each number below is an interview id: the room is at /interviews/adaptive/room/<id> and its feedback at /interviews/adaptive/feedback/<id>.`),
   ...d.tested.map(bullet),
+  ...updateSection(),
   h1('Summary'),
   p(`${d.fixed.length} things are fixed since round 1. Of the issues below, ${count('Still there')} are still there, ${count('Partly fixed')} are partly fixed and ${count('New')} are new. Questions are the stronger half: 75% of interviewer turns are at real-panel level (testers' estimate about 87%). Feedback is the weaker half: a careers coach would call 6 of 13 good (46%), mostly because scores and levels contradict the text.`),
   h1('Issues'),
