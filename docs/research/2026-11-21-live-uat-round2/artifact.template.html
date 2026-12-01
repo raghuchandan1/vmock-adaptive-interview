@@ -84,6 +84,9 @@ td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; whit
 tr:last-child td { border-bottom: 0; }
 .status { font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 details.r1 > summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+.upd { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding-block: 20px; padding-inline: 22px; }
+.upd a { color: var(--accent); }
+.upd .panel { background: var(--bg); }
 .foot { color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-width: 80ch; }
 @media (max-width: 720px) {
   .two { grid-template-columns: 1fr; }
@@ -103,7 +106,7 @@ details.r1 > summary { cursor: pointer; color: var(--accent); font-size: 14px; }
       <span>Live UAT, <span class="mono">dashboard-uat-us.vmock.dev</span></span>
       <span>21 Nov 2026 (round 1: 16 Nov)</span>
       <span>Mock Interviews · Generate Interview · Resume Deep Dive</span>
-      <span>7 testers, 7 accounts, 24 interviews (268–303), typed answers</span>
+      <span>7 testers, 7 accounts, 24 interviews (268–303), typed answers; Jira re-test 27 Nov / 1 Dec (331–359)</span>
     </div>
   </header>
 
@@ -120,6 +123,20 @@ details.r1 > summary { cursor: pointer; color: var(--accent); font-size: 14px; }
       <li><b>Setup dead ends.</b> A nonsense JD still spins forever, Generate Interview is still unreachable on a phone, and a JD with no resume silently drops CareerBuddy.</li>
     </ol>
   </div>
+
+  <section class="upd" aria-labelledby="u-title">
+    <h2 id="u-title">Latest: Jira re-test (<span id="u-date"></span>)</h2>
+    <p class="sub" id="u-summary"></p>
+    <div class="counts" id="u-counts"></div>
+    <div class="two">
+      <div class="panel"><h3>Still there</h3><div class="table-wrap" style="border:0"><table style="min-width:0"><thead><tr><th>Ticket</th><th>Status</th><th>What's still wrong</th></tr></thead><tbody id="u-open"></tbody></table></div></div>
+      <div class="panel"><h3>Fixed and verified (44)</h3><ul class="tight" id="u-fixed"></ul><p class="sub" id="u-fixedkeys"></p></div>
+    </div>
+    <div class="panel"><h3>New tickets (10)</h3><div class="table-wrap" style="border:0"><table style="min-width:0"><thead><tr><th>Ticket</th><th>Priority</th><th>Issue</th><th>Interview</th></tr></thead><tbody id="u-new"></tbody></table></div></div>
+    <p class="sub" id="u-company"></p>
+    <p class="sub" id="u-cant"></p>
+    <p class="sub" id="u-privacy"></p>
+  </section>
 
   <section aria-labelledby="q-title">
     <h2 id="q-title">Question and feedback quality</h2>
@@ -171,6 +188,7 @@ details.r1 > summary { cursor: pointer; color: var(--accent); font-size: 14px; }
 
 <script>
 const D = __DATA__;
+const U = __UPDATE__;
 const R1 = [
   ['Ending early rates topics never reached', 'Fixed'],
   ['Interviewer reveals what it assesses', 'Fixed'],
@@ -250,4 +268,15 @@ document.getElementById('r1').innerHTML = R1.map(([t, s]) => `<tr><td>${esc(t)}<
 const OUT = { 'Finished': 'sev-pass', 'Ended early': 'sev-major', 'Ended by interviewer': 'sev-minor', 'Never started': 'sev-minor', 'Cut': 'sev-minor' };
 document.getElementById('ids').innerHTML = D.ids.map(([id, entry, what, out]) => `<tr><td class="num">${id}</td><td>${entry}</td><td>${esc(what)}</td><td><span class="status ${OUT[out] || 'sev-minor'}">${out}</span></td></tr>`).join('');
 render();
+const jira = (k) => `<a class="mono" href="https://vmockinc.atlassian.net/browse/${k}" target="_blank" rel="noopener">${k}</a>`;
+document.getElementById('u-date').textContent = U.date;
+document.getElementById('u-summary').textContent = U.summary;
+document.getElementById('u-counts').innerHTML = U.counts.map(([l, n, c]) => `<span class="count ${c}">${n} ${esc(l.toLowerCase())}</span>`).join('');
+document.getElementById('u-open').innerHTML = U.stillOpen.map(([k, s, w]) => `<tr><td>${jira(k)}</td><td><span class="status ${s === 'Open' ? 'sev-major' : 'sev-blocker'}">${s}</span></td><td>${esc(w)}</td></tr>`).join('');
+document.getElementById('u-fixed').innerHTML = U.fixedHighlights.map((t) => `<li>${esc(t)}</li>`).join('');
+document.getElementById('u-fixedkeys').innerHTML = `<b>All 44:</b> <span class="mono">${esc(U.fixed)}</span>`;
+document.getElementById('u-new').innerHTML = U.newTickets.map(([k, p, t, i]) => `<tr><td>${jira(k)}</td><td><span class="status ${p === 'High' ? 'sev-blocker' : p === 'Medium' ? 'sev-major' : 'sev-minor'}">${p}</span></td><td>${esc(t)}</td><td class="num">${esc(i)}</td></tr>`).join('');
+document.getElementById('u-company').innerHTML = `<b>Company feature.</b> ${esc(U.company)}`;
+document.getElementById('u-cant').innerHTML = `<b>Couldn't test (10).</b> ${esc(U.cantTest)}`;
+document.getElementById('u-privacy').innerHTML = `<b>Note.</b> ${esc(U.privacy)}`;
 </script>

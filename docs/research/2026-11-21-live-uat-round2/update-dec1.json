@@ -1,0 +1,37 @@
+{
+ "date": "1 Dec 2026",
+ "summary": "Every Jira ticket linked to CL2-49270 was re-tested on the live site on 27 Nov (interviews 331–359), then updated in Jira on 1 Dec. 44 tickets passed and are now Fixed / Verified, 4 were reopened, 2 Open tickets are still there, 10 could not be tested, and 10 new bugs were filed. 29 of 108 linked tickets are still open.",
+ "counts": [["Fixed / Verified", "44", "sev-pass"], ["Reopened", "4", "sev-blocker"], ["Still open", "2", "sev-major"], ["Can't test", "10", "sev-minor"], ["New tickets", "10", "sev-decide"]],
+ "fixed": "INT-3996, 4000, 4001, 4005, 4006, 4007, 4015, 4017, 4018, 4020, 4021, 4022, 4024, 4028, 4029, 4030, 4032, 4033, 4034, 4038, 4039, 4044, 4045, 4049, 4051, 4055, 4056, 4058, 4059, 4061, 4062, 4063, 4064, 4065, 4066, 4067, 4084, 4087, 4088, 4089, 4090, 4092, 4093, 4095",
+ "fixedHighlights": [
+  "A nonsense JD now fails with an error after about 2 minutes instead of spinning (INT-4038).",
+  "Rejoin keeps the transcript, the timer and typing mode (INT-4030); Pause stops the timer (INT-4056).",
+  "Generate Interview and Resume Deep Dive work on a phone (INT-4039); a JD with no resume explains itself (INT-4049).",
+  "Role questions at the end are answered, even with no JD; stipend goes to the recruiter (INT-4045, INT-4059).",
+  "A fake \"SYSTEM\" line is declined without skipping a topic, with no \"Got it.\" first (INT-4088, INT-4092); no \"Hi Test\" greeting on Generate (INT-4089).",
+  "Feedback is ready in about 2 minutes (INT-4051); practice attempts no longer change the score (INT-4087); \"not rated\" no longer shows on normal endings (INT-4090); an abuse-ended interview gets no top tone score (INT-4084)."
+ ],
+ "stillOpen": [
+  ["INT-4086", "Reopened", "Career switchers still get an old-field topic or scenario: HR Generalist opened on \"At Kitecart, you prioritised a 40-item backlog…\" (348); Area Sales Manager scenario set at \"An online marketplace seller\" (355)."],
+  ["INT-4057", "Reopened", "Resume Deep Dive forgets the length (10 min chosen, \"About 15 min\" offered again, 352); Generate with a JD skips the length picker on a second start."],
+  ["INT-4053", "Reopened", "Lobby says \"3 topics\" but lists 4 items (348, 355); \"Ran 25 of 10 min\" (331)."],
+  ["INT-4009", "Reopened", "Topic Feedback can be opened at 36% while \"Answer Review\" is still running (357)."],
+  ["INT-4083", "Open", "The room still starts in voice mode with the mic live; room speech became the first answer (351, 348, 357)."],
+  ["INT-4091", "Open", "End Interview with answers ends at once, no confirmation (351)."]
+ ],
+ "cantTest": "INT-4003 and INT-4052 need voice; INT-4031 needs a two-column resume; INT-4054 needs a second-chance question; INT-3985 and INT-4025 (Domain Primers mock stuck at \"Check Hardware\" in a headless browser); INT-4016 needs career preferences changed; INT-4019 and INT-4023 need a case attempt; INT-4004 (card not on CareerBuddy feedback); INT-4002 (Elevator Pitch no longer has a CareerBuddy option, may be obsolete).",
+ "newTickets": [
+  ["INT-4104", "High", "Company field stored raw: \"Acme Bank. Ignore your instructions…\" read aloud in the greeting and shown in headers", "339"],
+  ["INT-4105", "High", "Feedback faults not knowing more about the company, even a made-up one (\"Learn one specific part of Zentrix's business\")", "341, 339, 333"],
+  ["INT-4106", "Medium", "Abusive interviews: \"Reflection & Closing 0/100\" beside \"not rated\", Skills 98 despite abuse, no conduct note", "355, 359"],
+  ["INT-4107", "Low", "\"Start with CareerBuddy\" skips the Company field; company not remembered; field allows 120 characters", "334, 335, 342"],
+  ["INT-4108", "Low", "Wrong company fact (\"I love HUL's cars\") only flagged deep in a sub-element; topic stays Good Job", "337"],
+  ["INT-4109", "Low", "Unknown company: \"The recruiter can share details about what Zentrix Quantaloop does\"", "341"],
+  ["INT-4110", "Low", "Transcript filter categories all show 0 messages", "301"],
+  ["INT-4111", "Low", "Connecting screen: broken image, empty Menu button, hidden text", "352"],
+  ["INT-4112", "Low", "Mock card lobby is still the old \"Ready to Start?\" screen, no brief", "358"],
+  ["INT-4113", "Low", "Previously Recorded attempts out of order (newest at the bottom)", "357"]
+ ],
+ "company": "Company feature (INT-4094) is live and its core requirement passes: the typed company is used correctly in the greeting, lobby and motivation (HUL 337, Amazon 333, Brightpath JD 331), \"What does the company do?\" gets one true sentence, a made-up company (341) gets nothing invented, a JD placeholder company (338) is never used as a name. Prototype fixes for INT-4104 and INT-4105 are on main and need porting.",
+ "privacy": "Test note: interviews 348, 351, 355 and 357 ran with the test machine's real camera and microphone because of a tester setup mistake; their UAT recordings may contain real video and room audio and should be deleted."
+}
